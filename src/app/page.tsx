@@ -39,6 +39,7 @@ const experiences = [
   {
     role: 'Backend Developer · Part-time',
     org: 'Devfle',
+    facebook: 'https://web.facebook.com/devfle',
     period: 'May 2025 – Jan 2026',
     points: [
       'Developed Django REST APIs and PostgreSQL-backed microservices for an online learning platform.',
@@ -85,37 +86,37 @@ const photos = [
   {
     file: 'icpc-event-group',
     alt: 'ICPC event group photo',
-    group: 'ICPC',
+    group: 'ICPC Staff',
   },
   {
     file: 'icpc-staff-team',
     alt: 'ICPC staff team photo',
-    group: 'ICPC',
+    group: 'ICPC Staff',
   },
   {
     file: 'microbit-hands-on-session',
     alt: 'Hands-on micro:bit workshop',
-    group: 'Micro:bit',
+    group: 'Micro:bit Instructor',
   },
   {
     file: 'microbit-classroom-demo',
     alt: 'Micro:bit classroom demonstration',
-    group: 'Micro:bit',
+    group: 'Micro:bit Instructor',
   },
   {
     file: 'microbit-workshop-presentation',
     alt: 'Micro:bit workshop presentation',
-    group: 'Micro:bit',
+    group: 'Micro:bit Instructor',
   },
   {
     file: 'professional-development-talk',
     alt: 'Professional development talk',
-    group: 'Professional development',
+    group: 'CS-KMITL Prof-Dev Camp Instructor',
   },
   {
     file: 'professional-development-session',
     alt: 'Professional development session',
-    group: 'Professional development',
+    group: 'CS-KMITL Prof-Dev Camp Instructor',
   },
 ];
 
@@ -132,7 +133,11 @@ const documents = [
   },
 ];
 
-const activityGroups = ['ICPC', 'Micro:bit', 'Professional development'];
+const activityGroups = [
+  'ICPC Staff',
+  'Micro:bit Instructor',
+  'CS-KMITL Prof-Dev Camp Instructor',
+];
 const cvUrl = asset('CV%20and%20Transcript/Rapeeploy_Jamsri_CV.pdf');
 
 function PortfolioImage({ photo }: { photo: { file: string; alt: string } }) {
@@ -194,8 +199,9 @@ export default function Home() {
               Backend developer with fintech experience
             </p>
             <p className="hero-intro">
-              I build APIs, services and full-stack products. At Ascend Money, I
-              worked on merchant tools, reporting and automated testing.
+              I focus on making software reliable and easy to maintain. At
+              Ascend Money, I worked on merchant tools, reporting and automated
+              testing.
             </p>
             <div className="actions">
               <a className="button primary" href="#experience">
@@ -219,7 +225,7 @@ export default function Home() {
           <h2>Experience</h2>
           <div className="experience-grid">
             <div className="timeline">
-              {experiences.map(({ role, org, period, points }) => (
+              {experiences.map(({ role, org, period, points, facebook }) => (
                 <article key={org}>
                   <p className="kicker">{period}</p>
                   <h3>{org}</h3>
@@ -229,6 +235,11 @@ export default function Home() {
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
+                  {facebook && (
+                    <a className="text-link experience-link" href={facebook}>
+                      Devfle on Facebook <ArrowUpRight size={16} aria-hidden />
+                    </a>
+                  )}
                   {org === 'Ascend Money' && (
                     <div className="experience-photos">
                       <ActivityPhotos group={org} />
@@ -309,22 +320,24 @@ export default function Home() {
 
         <section id="achievements" className="shell section">
           <h2>Research & achievements</h2>
-          <div className="project-grid">
-            <article className="panel panel-content">
-              <h3>IEEE ICSEC 2025</h3>
-              <p>
-                Contributed to Cross-Domain Robust Liveness Detection research
-                through dataset preprocessing and a model demonstration
-                interface.
-              </p>
+          <div className="project-grid achievements-grid">
+            <article className="panel panel-content research-card">
+              <p className="kicker">IEEE ICSEC 2025</p>
+              <h3>Cross-Domain Robust Liveness Detection</h3>
+              <h4>My contributions</h4>
+              <ul>
+                <li>Preprocessed the research dataset.</li>
+                <li>Contributed to the model demonstration interface.</li>
+              </ul>
               <a
                 className="text-link"
                 href="https://ieeexplore.ieee.org/document/11298074"
               >
-                Publication <ArrowUpRight size={16} aria-hidden />
+                View publication <ArrowUpRight size={16} aria-hidden />
               </a>
             </article>
             <article className="panel panel-content">
+              <p className="kicker">CS - KMITL</p>
               <h3>1st place · Code Arcade</h3>
               <p>
                 Placed first in the CSKMITL timed programming competition in
