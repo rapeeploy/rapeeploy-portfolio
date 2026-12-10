@@ -6,6 +6,7 @@ import {
   Linkedin,
   Mail,
 } from 'lucide-react';
+import PhotoCarousel from './photo-carousel';
 
 const basePath =
   process.env.GITHUB_PAGES === 'true' ? '/rapeeploy-portfolio' : '';
@@ -309,23 +310,29 @@ export default function Home() {
         <section id="gallery" className="shell section">
           <h2>Photo gallery</h2>
           <div className="photo-groups">
-            {photoGroups.map((group) => (
-              <div className="photo-group" key={group}>
-                <h3>{group}</h3>
-                <div className="photo-grid">
-                  {photos
-                    .filter((photo) => photo.group === group)
-                    .map((photo) => (
-                      <figure key={photo.file}>
-                        <div className="gallery-photo">
-                          <PortfolioImage photo={photo} />
-                        </div>
-                        <figcaption>{photo.alt}</figcaption>
-                      </figure>
-                    ))}
+            {photoGroups.map((group) => {
+              const images = photos
+                .filter((photo) => photo.group === group)
+                .map((photo) => (
+                  <figure key={photo.file}>
+                    <div className="gallery-photo">
+                      <PortfolioImage photo={photo} />
+                    </div>
+                    <figcaption>{photo.alt}</figcaption>
+                  </figure>
+                ));
+
+              return (
+                <div className="photo-group" key={group}>
+                  <h3>{group}</h3>
+                  {images.length > 1 ? (
+                    <PhotoCarousel label={group}>{images}</PhotoCarousel>
+                  ) : (
+                    images
+                  )}
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
