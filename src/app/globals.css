@@ -149,6 +149,81 @@ h3 {
   border-radius: 0.5rem;
   overflow: hidden;
 }
+.hero-visual {
+  position: relative;
+  padding-bottom: 3rem;
+}
+.orange-cat {
+  --cat-travel: 0;
+  --cat-travel-x: 96px;
+  position: absolute;
+  width: clamp(180px, 21vw, 270px);
+  height: clamp(210px, 24vw, 300px);
+  bottom: -1rem;
+  left: -3rem;
+  pointer-events: none;
+  transform: translate(
+    calc(var(--cat-travel) * var(--cat-travel-x)),
+    calc(var(--cat-travel) * 48px)
+  );
+}
+.orange-cat::before {
+  content: '';
+  position: absolute;
+  width: 65%;
+  height: 9%;
+  left: 17.5%;
+  bottom: 16%;
+  background: radial-gradient(ellipse, #0008, transparent 70%);
+}
+.orange-cat-canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.orange-cat-canvas canvas {
+  display: block;
+}
+.orange-cat-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 7rem;
+}
+@media (max-width: 46rem) {
+  .hero-visual {
+    max-width: 28rem;
+    padding-bottom: 4rem;
+  }
+  .orange-cat {
+    --cat-travel-x: -72px;
+    left: auto;
+    right: -0.5rem;
+    bottom: -0.5rem;
+  }
+}
+.orange-cat[data-following] {
+  position: fixed;
+  z-index: 1;
+  width: clamp(68px, 9vw, 108px);
+  height: clamp(80px, 10vw, 128px);
+  inset: auto max(0.5rem, env(safe-area-inset-right))
+    max(0.5rem, env(safe-area-inset-bottom)) auto;
+  transform: none;
+  animation: cat-dock 240ms ease-out;
+}
+.orange-cat[data-following] .orange-cat-fallback {
+  font-size: 2.5rem;
+}
+@keyframes cat-dock {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 .hero-photo img {
   width: 100%;
   aspect-ratio: 4/4.2;

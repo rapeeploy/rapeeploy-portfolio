@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import PhotoCarousel from './photo-carousel';
 import ScrollEntrance from './scroll-entrance';
+import OrangeCat from './orange-cat';
 
 const basePath =
   process.env.GITHUB_PAGES === 'true' ? '/rapeeploy-portfolio' : '';
@@ -217,12 +218,15 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="hero-photo">
-            <img
-              src={asset('profile.png')}
-              alt="Portrait of Rapeeploy Jamsri"
-              fetchPriority="high"
-            />
+          <div className="hero-visual">
+            <div className="hero-photo">
+              <img
+                src={asset('profile.png')}
+                alt="Portrait of Rapeeploy Jamsri"
+                fetchPriority="high"
+              />
+            </div>
+            <OrangeCat />
           </div>
         </section>
 
