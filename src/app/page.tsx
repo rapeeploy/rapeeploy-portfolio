@@ -56,6 +56,11 @@ const experiences = [
   },
 ];
 
+const sciFitPhoto = {
+  file: 'scifit-project-showcase',
+  alt: 'SciFit project showcase',
+};
+
 const photos = [
   {
     file: 'ascend-money-office-portrait',
@@ -71,11 +76,6 @@ const photos = [
     file: 'ascend-money-team',
     alt: 'Group photo at Ascend Money',
     group: 'Ascend Money',
-  },
-  {
-    file: 'scifit-project-showcase',
-    alt: 'SciFit project showcase',
-    group: 'SciFit',
   },
   {
     file: 'code-arcade-award',
@@ -132,9 +132,10 @@ const documents = [
   },
 ];
 
-const photoGroups = [...new Set(photos.map(({ group }) => group))];
+const activityGroups = ['ICPC', 'Micro:bit', 'Professional development'];
+const cvUrl = asset('CV%20and%20Transcript/Rapeeploy_Jamsri_CV.pdf');
 
-function PortfolioImage({ photo }: { photo: (typeof photos)[number] }) {
+function PortfolioImage({ photo }: { photo: { file: string; alt: string } }) {
   return (
     <img
       src={asset(`photos/${photo.file}.webp`)}
@@ -145,41 +146,63 @@ function PortfolioImage({ photo }: { photo: (typeof photos)[number] }) {
   );
 }
 
+function ActivityPhotos({ group }: { group: string }) {
+  const images = photos
+    .filter((photo) => photo.group === group)
+    .map((photo) => (
+      <figure key={photo.file}>
+        <div className="gallery-photo">
+          <PortfolioImage photo={photo} />
+        </div>
+        <figcaption>{photo.alt}</figcaption>
+      </figure>
+    ));
+
+  return images.length > 1 ? (
+    <PhotoCarousel label={group}>{images}</PhotoCarousel>
+  ) : (
+    images
+  );
+}
+
 export default function Home() {
   return (
     <>
       <header className="site-header">
         <nav className="shell nav" aria-label="Main navigation">
           <a className="wordmark" href="#home">
-            RJ<span>.</span>
+            Rapeeploy <span>Jamsri</span>
           </a>
           <div className="nav-links">
             <a href="#experience">Experience</a>
             <a href="#projects">Projects</a>
-            <a href="#gallery">Photos</a>
+            <a href="#gallery">Activities</a>
             <a href="#documents">Documents</a>
           </div>
         </nav>
       </header>
       <main id="home">
         <section id="about" className="shell hero">
-          <div>
+          <div className="hero-copy">
             <p className="kicker">Computer Science · KMITL</p>
             <h1>
               Rapeeploy
               <br />
               Jamsri<span>.</span>
             </h1>
+            <p className="hero-role">
+              Backend developer with fintech experience
+            </p>
             <p className="hero-intro">
-              Backend-focused developer with fintech engineering experience at
-              Ascend Money. I build APIs, services and full-stack products.
+              I build APIs, services and full-stack products. At Ascend Money, I
+              worked on merchant tools, reporting and automated testing.
             </p>
             <div className="actions">
-              <a className="button primary" href="#projects">
-                Explore projects <ArrowDown size={17} aria-hidden />
+              <a className="button primary" href="#experience">
+                View experience <ArrowDown size={17} aria-hidden />
               </a>
-              <a className="button" href="#documents">
-                CV & transcript <FileText size={17} aria-hidden />
+              <a className="text-link" href={cvUrl} download>
+                Download CV <ArrowDown size={17} aria-hidden />
               </a>
             </div>
           </div>
@@ -198,15 +221,19 @@ export default function Home() {
             <div className="timeline">
               {experiences.map(({ role, org, period, points }) => (
                 <article key={org}>
-                  <p className="kicker">
-                    {period} · {org}
-                  </p>
-                  <h3>{role}</h3>
+                  <p className="kicker">{period}</p>
+                  <h3>{org}</h3>
+                  <p className="experience-role">{role}</p>
                   <ul>
                     {points.map((point) => (
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
+                  {org === 'Ascend Money' && (
+                    <div className="experience-photos">
+                      <ActivityPhotos group={org} />
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
@@ -234,14 +261,14 @@ export default function Home() {
           <div className="project-grid">
             <article className="panel project">
               <div className="project-image">
-                <PortfolioImage photo={photos[3]} />
+                <PortfolioImage photo={sciFitPhoto} />
               </div>
               <div className="panel-content">
                 <p className="kicker">Dec 2025 – Mar 2026</p>
                 <h3>SciFit</h3>
                 <p>
-                  REST APIs for workout planning, exercise logging and health
-                  tracking, with relational schemas, validation and
+                  Built REST APIs for workout planning, exercise logging and
+                  health tracking, including relational schemas, validation and
                   authorization.
                 </p>
                 <p className="stack">
@@ -303,52 +330,39 @@ export default function Home() {
                 Placed first in the CSKMITL timed programming competition in
                 February 2026.
               </p>
+              <div className="award-photo">
+                <ActivityPhotos group="Code Arcade" />
+              </div>
             </article>
           </div>
         </section>
 
         <section id="gallery" className="shell section">
-          <h2>Photo gallery</h2>
+          <h2>Activities in photos</h2>
           <div className="photo-groups">
-            {photoGroups.map((group) => {
-              const images = photos
-                .filter((photo) => photo.group === group)
-                .map((photo) => (
-                  <figure key={photo.file}>
-                    <div className="gallery-photo">
-                      <PortfolioImage photo={photo} />
-                    </div>
-                    <figcaption>{photo.alt}</figcaption>
-                  </figure>
-                ));
-
-              return (
-                <div className="photo-group" key={group}>
-                  <h3>{group}</h3>
-                  {images.length > 1 ? (
-                    <PhotoCarousel label={group}>{images}</PhotoCarousel>
-                  ) : (
-                    images
-                  )}
-                </div>
-              );
-            })}
+            {activityGroups.map((group) => (
+              <div className="photo-group" key={group}>
+                <h3>{group}</h3>
+                <ActivityPhotos group={group} />
+              </div>
+            ))}
           </div>
         </section>
 
         <section id="documents" className="shell section">
           <h2>CV & transcript</h2>
-          <div className="project-grid">
+          <div className="document-list">
             {documents.map(({ title, description, file }) => {
               const href = asset(`CV%20and%20Transcript/${file}`);
               return (
-                <article className="panel panel-content" key={file}>
-                  <p className="kicker">PDF</p>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
+                <article className="document-row" key={file}>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
                   <div className="actions">
                     <a
-                      className="button"
+                      className="text-link"
                       href={href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -357,7 +371,11 @@ export default function Home() {
                       View PDF <ArrowUpRight size={16} aria-hidden />
                     </a>
                     <a
-                      className="text-link"
+                      className={
+                        title === 'Curriculum vitae'
+                          ? 'button primary'
+                          : 'button'
+                      }
                       href={href}
                       download
                       aria-label={`Download ${title}`}
