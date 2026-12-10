@@ -173,10 +173,11 @@ function ActivityPhotos({ group }: { group: string }) {
 export default function Home() {
   return (
     <>
+      <div className="scroll-progress" aria-hidden="true" />
       <header className="site-header">
         <nav className="shell nav" aria-label="Main navigation">
           <a className="wordmark" href="#home">
-            Rapeeploy <span>Jamsri</span>
+            Rapeeploy Jamsri
           </a>
           <div className="nav-links">
             <a href="#experience">Experience</a>
@@ -193,7 +194,7 @@ export default function Home() {
             <h1>
               Rapeeploy
               <br />
-              Jamsri<span>.</span>
+              Jamsri
             </h1>
             <p className="hero-role">
               Backend developer with fintech experience
@@ -205,10 +206,12 @@ export default function Home() {
             </p>
             <div className="actions">
               <a className="button primary" href="#experience">
-                View experience <ArrowDown size={17} aria-hidden />
+                View experience{' '}
+                <ArrowDown size={18} strokeWidth={1.5} aria-hidden />
               </a>
               <a className="text-link" href={cvUrl} download>
-                Download CV <ArrowDown size={17} aria-hidden />
+                Download CV{' '}
+                <ArrowDown size={18} strokeWidth={1.5} aria-hidden />
               </a>
             </div>
           </div>
@@ -237,7 +240,8 @@ export default function Home() {
                   </ul>
                   {facebook && (
                     <a className="text-link experience-link" href={facebook}>
-                      Devfle on Facebook <ArrowUpRight size={16} aria-hidden />
+                      Devfle on Facebook{' '}
+                      <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden />
                     </a>
                   )}
                   {org === 'Ascend Money' && (
@@ -311,7 +315,8 @@ export default function Home() {
                   className="text-link"
                   href="https://wang-nine-gamma.vercel.app"
                 >
-                  Live demo <ArrowUpRight size={16} aria-hidden />
+                  Live demo{' '}
+                  <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden />
                 </a>
               </div>
             </article>
@@ -333,11 +338,12 @@ export default function Home() {
                 className="text-link"
                 href="https://ieeexplore.ieee.org/document/11298074"
               >
-                View publication <ArrowUpRight size={16} aria-hidden />
+                View publication{' '}
+                <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden />
               </a>
             </article>
             <article className="panel panel-content">
-              <p className="kicker">CS - KMITL</p>
+              <p className="kicker">CS-KMITL</p>
               <h3>1st place · Code Arcade</h3>
               <p>
                 Placed first in the CSKMITL timed programming competition in
@@ -381,7 +387,8 @@ export default function Home() {
                       rel="noopener noreferrer"
                       aria-label={`View ${title} PDF`}
                     >
-                      View PDF <ArrowUpRight size={16} aria-hidden />
+                      View PDF{' '}
+                      <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden />
                     </a>
                     <a
                       className={
@@ -393,7 +400,8 @@ export default function Home() {
                       download
                       aria-label={`Download ${title}`}
                     >
-                      Download <ArrowDown size={16} aria-hidden />
+                      Download{' '}
+                      <ArrowDown size={18} strokeWidth={1.5} aria-hidden />
                     </a>
                   </div>
                 </article>
@@ -410,13 +418,13 @@ export default function Home() {
           </div>
           <div className="actions">
             <a className="button" href={`mailto:${email}`}>
-              <Mail size={17} aria-hidden /> Email
+              <Mail size={18} strokeWidth={1.5} aria-hidden /> Email
             </a>
             <a className="button" href={linkedIn}>
-              <Linkedin size={17} aria-hidden /> LinkedIn
+              <Linkedin size={18} strokeWidth={1.5} aria-hidden /> LinkedIn
             </a>
             <a className="button" href="https://github.com/rapeeploy">
-              <Github size={17} aria-hidden /> GitHub
+              <Github size={18} strokeWidth={1.5} aria-hidden /> GitHub
             </a>
           </div>
         </div>

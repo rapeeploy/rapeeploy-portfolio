@@ -67,7 +67,7 @@ export default function PhotoCarousel({
           disabled={activeIndex === 0}
           onClick={() => goTo(activeIndex - 1)}
         >
-          <ChevronLeft size={20} aria-hidden />
+          <ChevronLeft size={18} strokeWidth={1.5} aria-hidden />
         </button>
         <span role="status" aria-atomic="true">
           {activeIndex + 1} / {slides.length}
@@ -79,7 +79,7 @@ export default function PhotoCarousel({
           disabled={activeIndex === slides.length - 1}
           onClick={() => goTo(activeIndex + 1)}
         >
-          <ChevronRight size={20} aria-hidden />
+          <ChevronRight size={18} strokeWidth={1.5} aria-hidden />
         </button>
       </div>
     </div>
