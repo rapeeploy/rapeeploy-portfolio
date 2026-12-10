@@ -7,6 +7,7 @@ import {
   Mail,
 } from 'lucide-react';
 import PhotoCarousel from './photo-carousel';
+import ScrollEntrance from './scroll-entrance';
 
 const basePath =
   process.env.GITHUB_PAGES === 'true' ? '/rapeeploy-portfolio' : '';
@@ -188,6 +189,7 @@ export default function Home() {
         </nav>
       </header>
       <main id="home">
+        <ScrollEntrance />
         <section id="about" className="shell hero">
           <div className="hero-copy">
             <p className="kicker">Computer Science · KMITL</p>
